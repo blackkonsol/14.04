@@ -177,7 +177,7 @@
 
   var JB_STAGES = [
     {
-      label: "Çekirdek zinciri + .text yamaları",
+      label: "kernel chain + .text patches",
       path: "stages/01_fire_bh.js", lit: null,
       gates: ['"JLE":true', '"bad":0,"sy_call":true'], timeout: 600000
     },
@@ -191,32 +191,32 @@
          patch verified in step 1 makes the destructor walk unreachable),
          so gate on the flag the hardware session gated on, not on the
          verdict string. */
-      label: "Güvenli çıkış kontrolü",
+      label: "safe-exit gate",
       path: null, lit: SAFE_EXIT_LIT,
       gates: ['"safe":true'], timeout: 180000
     },
     {
-      label: "HEN yükleyicisi",
+      label: "HEN loader",
       path: "stages/02_hen_def.js", lit: null,
       gates: ["H4 ready"], timeout: 600000
     },
     {
-      label: "Payload izin listesi",
+      label: "payload allowlist",
       path: null, lit: "H4.load()",
       gates: ['"passed":true'], timeout: 180000
     },
     {
-      label: "Belleğe eşleme + kopyalama",
+      label: "map RWX + copy",
       path: null, lit: "H4.mapit()",
       gates: ['"spotBad":0'], timeout: 180000
     },
     {
-      label: "Bayt doğrulama",
+      label: "byte read-back",
       path: null, lit: "H4.check()",
       gates: ['"ready":true'], timeout: 180000
     },
     {
-      label: "Başlatma",
+      label: "launch",
       path: null, lit: "H4.go('LAUNCH')",
       gates: ['"started":true'], timeout: 180000
     }
@@ -260,7 +260,7 @@
       if (n > JB_STAGES.length) {
         jb.state = "done";
         jb.ok = true;
-        jb.phase = "HEN Başlatmaed";
+        jb.phase = "HEN launched";
         feedAdd("log", "JB-DONE  all 7 gates passed; HEN thread started");
         return;
       }
@@ -371,7 +371,7 @@
     if (m) from = Math.max(1, Math.min(JB_STAGES.length, parseInt(m[1], 10)));
     jb.state = "running";
     jb.step = 0;
-    jb.phase = "Başlatılıyor";
+    jb.phase = "starting";
     jb.ok = null;
     jb.err = null;
     jb.steps = [];

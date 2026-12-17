@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="tr" dir="ltr" manifest="cache.appcache">
+<html lang="en" dir="ltr" manifest="cache.appcache">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Black Konsol PS4 14.04 Jailbreak Host</title>
+<title>FW 14.04</title>
 <style>
   *{-webkit-box-sizing:border-box;box-sizing:border-box}
   html,body{margin:0;height:100%;background:#0c1118;color:#eef3f7;
@@ -12,22 +12,18 @@
   main{height:100%;display:-webkit-box;display:-webkit-flex;display:flex;
     -webkit-box-orient:vertical;-webkit-flex-direction:column;flex-direction:column;
     -webkit-box-pack:center;-webkit-justify-content:center;justify-content:center;
-    -webkit-box-align:center;-webkit-align-items:center;align-items:center;padding:20px;
-    -webkit-transform:translateY(-28px);transform:translateY(-28px)}
-  #brand{position:fixed;top:40px;left:0;width:100%;padding:0 16px;font-size:20px;line-height:1.35;font-weight:bold;letter-spacing:.5px;color:#8fa3b3;text-align:center}
-  #gobtn{margin-top:20px;width:42vw;max-width:250px;padding:14px 8px;
-    border:1px solid #b58b22;border-radius:10px;background:#17180f;
-    color:#ffd84d;font-size:26px;font-weight:bold;letter-spacing:1px}
+    -webkit-box-align:center;-webkit-align-items:center;align-items:center;padding:20px}
+  h1{margin:0;font-size:34px;letter-spacing:1px;font-weight:bold}
   #gobtn{margin-top:30px;width:70vw;max-width:420px;padding:28px 12px;
     border:1px solid #3f7d69;border-radius:14px;background:#101a20;
     color:#65e6b3;font-size:42px;font-weight:bold;letter-spacing:3px}
-  #gobtn:focus{outline:3px solid #ffd84d}
+  #gobtn:focus{outline:3px solid #65e6b3}
   #gobtn[disabled]{color:#9aa6b2;border-color:#39454f}
   #gobtn.done{color:#62e28e;border-color:#2f8151}
   #gobtn.bad{color:#ff756d;border-color:#7a3834}
   #rail{width:70vw;max-width:420px;height:5px;margin-top:22px;background:#1b242c;
     border-radius:3px;overflow:hidden}
-  #fill{height:100%;width:0;background:#ffd84d;-webkit-transition:width .3s;transition:width .3s}
+  #fill{height:100%;width:0;background:#65e6b3;-webkit-transition:width .3s;transition:width .3s}
   #fill.done{background:#62e28e} #fill.bad{background:#ff756d}
   #gostat{margin-top:14px;min-height:22px;color:#6d7b88;
     font:13px/1.5 Consolas,monospace;direction:ltr;text-align:center}
@@ -43,22 +39,29 @@
     border-radius:8px;background:#101a20;color:#8fa3b3;
     font:12px/1.2 Consolas,monospace;letter-spacing:1px}
   #updbtn:focus{outline:2px solid #65e6b3}
-  /* Final button appearance */
-  #gobtn{width:42vw;max-width:250px;padding:14px 8px;margin-top:20px;
-    border:1px solid #b58b22;border-radius:10px;background:#17180f;
-    color:#ffffff;font-size:26px;font-weight:bold;letter-spacing:1px}
-  #gobtn[disabled],#gobtn.done,#gobtn.bad{color:#ffffff}
+  #paysel{margin:0 0 14px}
+  #payloadsel{padding:7px 12px;border:1px solid #39454f;border-radius:8px;
+    background:#101a20;color:#8fa3b3;font:12px/1.2 Consolas,monospace;
+    letter-spacing:1px;direction:ltr}
+  #payloadsel:focus{outline:2px solid #65e6b3}
+  #payloadsel[disabled]{color:#55636f;border-color:#27323b}
 </style>
 </head>
 <body>
 <script src="./host.js?v=fw1404-b6c281aea29a"></script>
 <div id="state"></div><div id="out"></div>
 <main>
-  <div id="brand">Black Konsol PS4 14.04 Jailbreak Host</div>
-  <button id="gobtn" disabled>Kontrol ediliyor..</button>
+  <h1>FW 14.04</h1>
+  <div id="paysel"><select id="payloadsel" title="payload loaded at step 4">
+    <option value="goldhen">PAYLOAD: GoldHEN v2.4b19</option>
+    <option value="hen">PAYLOAD: HEN 2.2.0</option>
+  </select></div>
+  <button id="gobtn" disabled>WAIT</button>
   <div id="rail"><div id="fill"></div></div>
   <div id="gostat"></div>
   <pre id="diag"></pre>
+  <div id="buildmsg"></div>
+  <button id="updbtn" type="button">UPDATE / CLEAR CACHE</button>
 </main>
 
 <script>
@@ -95,8 +98,9 @@
       armed=false,pressed=false;
   /* Payload chosen before the press; H4.load() (stages/02_hen_def.js) reads
      window.__H4_PAYLOAD at step 4. Default is GoldHEN v2.4b19. */
-  var psel=null;
-  window.__H4_PAYLOAD="goldhen";
+  var psel=document.getElementById("payloadsel");
+  function syncPayload(){ if(psel) window.__H4_PAYLOAD=psel.value; }
+  if(psel){ psel.onchange=syncPayload; syncPayload(); }
   function hideDiag(){ d.style.display="none"; d.textContent=""; }
   function showDiag(t){
     if(!t)return;
@@ -123,19 +127,19 @@
       if(j&&j.page_alive&&!armed&&!pressed){
         armed=true;clearInterval(arm);
         if(window.__cleanBar)window.__cleanBar();   /* settings are read; tidy up */
-        b.disabled=false;b.textContent="GoldHEN";s.textContent="";
+        b.disabled=false;b.textContent="JB";s.textContent="";
         try{b.focus();}catch(e){}
       }
     });
     if(waited>240000&&!armed){
       clearInterval(arm);b.className="bad";s.className="bad";
-      s.textContent="Çalıştırma ortamı başlatılamadı - konsolu tamamen kapatıp yeniden açın ve sayfayı yenileyin";
+      s.textContent="primitive did not come up - cold boot and reload";
     }
   },1000);
 
   b.onclick=function(){
     if(b.disabled||pressed)return;
-    pressed=true;b.disabled=true;if(psel)psel.disabled=true;b.textContent="Deneniyor";
+    pressed=true;b.disabled=true;if(psel)psel.disabled=true;b.textContent="RUN";
     s.className="";s.textContent="";hideDiag();
     get("/jb",function(st,j){
       if(!j||!j.ok){
@@ -149,17 +153,17 @@
           var tot=k.total||7;
           f.style.width=Math.round((k.step||0)/tot*100)+"%";
           if(k.state==="running"){
-            b.textContent="Deneniyor";
+            b.textContent="RUN "+(k.step||0)+"/"+tot;
             s.textContent=k.phase||"";
           }else if(k.state==="done"){
             clearInterval(poll);
             f.className="done";f.style.width="100%";
-            b.className="done";b.textContent="İşlem başarılı!";
+            b.className="done";b.textContent="DONE";
             s.className="ok";s.textContent="";
             hideDiag();
           }else if(k.state==="failed"){
             clearInterval(poll);
-            f.className="bad";b.className="bad";b.textContent="Goldhen zaten aktif!";
+            f.className="bad";b.className="bad";b.textContent="STOP";
             s.className="bad";s.textContent=k.err||"stopped";
             /* On failure show the console's own last answer and the log
                tail on the console's screen - no devtools on a PS4. */
@@ -203,13 +207,13 @@
     return b.disabled&&t!=="WAIT"&&t!=="JB";
   }
   function freshNav(msg){
-    show(msg||"Sayfa güncel sürümle yeniden yükleniyor...");
+    show(msg||"reloading fresh...");
     setTimeout(function(){
       location.replace(location.pathname+"?fresh="+(+new Date()));
     },350);
   }
   function hardUpdate(){
-    show("Yerel önbellek temizleniyor...");
+    show("clearing local cache...");
     try{ if(window.applicationCache){ try{ window.applicationCache.update(); }catch(e){} } }catch(e){}
     try{
       if(window.caches&&caches.keys){
@@ -229,28 +233,28 @@
     }catch(e){}
     freshNav("clearing local cache...");
   }
-
+  if(ub)ub.onclick=function(){ hardUpdate(); };
 
   var ac=window.applicationCache;
   if(ac&&ac.addEventListener){
     function pct(e){
       return (e&&e.lengthComputable&&e.total)?(" "+Math.round(e.loaded/e.total*100)+"%"):"";
     }
-    ac.addEventListener("checking",function(){ show("Önbellek kontrol ediliyor..."); });
-    ac.addEventListener("downloading",function(){ show("Güncelleme indiriliyor..."); });
+    ac.addEventListener("checking",function(){ show("checking cache..."); });
+    ac.addEventListener("downloading",function(){ show("downloading update..."); });
     ac.addEventListener("progress",function(e){ show("caching update"+pct(e)); });
-    ac.addEventListener("noupdate",function(){ show("Önbellek güncel"); });
-    ac.addEventListener("cached",function(){ show("Önbelleğe alındı"); });
+    ac.addEventListener("noupdate",function(){ show("cache up to date"); });
+    ac.addEventListener("cached",function(){ show("cached"); });
     ac.addEventListener("updateready",function(){
       try{ ac.swapCache(); }catch(e){}
       if(!runInProgress()){
         show("update cached - reloading...");
         setTimeout(function(){ location.reload(); },900);
       }else{
-        show("Güncelleme kaydedildi - işlem bitince sayfayı yenileyin");
+        show("update cached - reload after this run");
       }
     });
-    ac.addEventListener("obsolete",function(){ show("Önbellek eski"); });
+    ac.addEventListener("obsolete",function(){ show("cache obsolete"); });
     ac.addEventListener("error",function(){ show(""); });
     try{ ac.update(); }catch(e){}
   }
