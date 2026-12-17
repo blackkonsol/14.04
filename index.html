@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en" dir="ltr" manifest="cache.appcache">
+<html lang="tr" dir="ltr" manifest="cache.appcache">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>FW 14.04</title>
+<title>Black Konsol PS4 14.04 Jailbreak Host</title>
 <style>
   *{-webkit-box-sizing:border-box;box-sizing:border-box}
   html,body{margin:0;height:100%;background:#0c1118;color:#eef3f7;
@@ -12,12 +12,12 @@
   main{height:100%;display:-webkit-box;display:-webkit-flex;display:flex;
     -webkit-box-orient:vertical;-webkit-flex-direction:column;flex-direction:column;
     -webkit-box-pack:center;-webkit-justify-content:center;justify-content:center;
-    -webkit-box-align:center;-webkit-align-items:center;align-items:center;padding:20px}
-  h1{margin:0;font-size:34px;letter-spacing:1px;font-weight:bold}
-  #gobtn{margin-top:30px;width:70vw;max-width:420px;padding:28px 12px;
-    border:1px solid #3f7d69;border-radius:14px;background:#101a20;
-    color:#65e6b3;font-size:42px;font-weight:bold;letter-spacing:3px}
-  #gobtn:focus{outline:3px solid #65e6b3}
+    -webkit-box-align:center;-webkit-align-items:center;align-items:center;padding:20px 20px 60px}
+  h1{position:fixed;top:22px;left:0;width:100%;margin:0;padding:0 16px;font-size:24px;line-height:1.3;letter-spacing:.5px;font-weight:bold;text-align:center}
+  #gobtn{margin-top:26px;width:66vw;max-width:390px;padding:24px 10px;
+    border:1px solid #e0bd32;border-radius:14px;background:#101a20;
+    color:#ffd84d;font-size:38px;font-weight:bold;letter-spacing:3px}
+  #gobtn:focus{outline:3px solid #ffd84d}
   #gobtn[disabled]{color:#9aa6b2;border-color:#39454f}
   #gobtn.done{color:#62e28e;border-color:#2f8151}
   #gobtn.bad{color:#ff756d;border-color:#7a3834}
@@ -27,7 +27,7 @@
   #fill.done{background:#62e28e} #fill.bad{background:#ff756d}
   #gostat{margin-top:14px;min-height:22px;color:#6d7b88;
     font:13px/1.5 Consolas,monospace;direction:ltr;text-align:center}
-  #gostat.ok{color:#62e28e} #gostat.bad{color:#ff756d}
+  #gostat.ok{color:#62e28e} #gostat.bad{color:#ff756d;font: bold 30px/1.25 Arial,sans-serif}
   #diag{display:none;width:70vw;max-width:420px;max-height:32vh;overflow:auto;
     margin-top:14px;padding:10px 12px;border:1px solid #39454f;border-radius:8px;
     background:#0e151c;color:#c7d2dc;font:11px/1.45 Consolas,monospace;
@@ -39,29 +39,33 @@
     border-radius:8px;background:#101a20;color:#8fa3b3;
     font:12px/1.2 Consolas,monospace;letter-spacing:1px}
   #updbtn:focus{outline:2px solid #65e6b3}
-  #paysel{margin:0 0 14px}
+  #paysel{position:fixed;left:0;right:0;bottom:12px;margin:0;text-align:center;z-index:5}
   #payloadsel{padding:7px 12px;border:1px solid #39454f;border-radius:8px;
     background:#101a20;color:#8fa3b3;font:12px/1.2 Consolas,monospace;
     letter-spacing:1px;direction:ltr}
   #payloadsel:focus{outline:2px solid #65e6b3}
   #payloadsel[disabled]{color:#55636f;border-color:#27323b}
+  #warning-note{position:fixed;left:16px;right:16px;bottom:92px;
+    max-width:900px;margin:0 auto;color:#f0cf63;font-size:21px;
+    line-height:1.45;text-align:center}
 </style>
 </head>
 <body>
-<script src="./host.js?v=fw1404-b6c281aea29a"></script>
+<script src="./host.js?v=fw1404-c4b7639b64e6"></script>
 <div id="state"></div><div id="out"></div>
 <main>
-  <h1>FW 14.04</h1>
-  <div id="paysel"><select id="payloadsel" title="payload loaded at step 4">
-    <option value="goldhen">PAYLOAD: GoldHEN v2.4b19</option>
-    <option value="hen">PAYLOAD: HEN 2.2.0</option>
+  <h1>Black Konsol PS4 14.04 Jailbreak Host</h1>
+  <div id="paysel"><select id="payloadsel" title="4. aşamada yüklenecek payload">
+    <option value="goldhen">GoldHEN v2.4b19</option>
+    <option value="hen">HEN 2.2.0</option>
   </select></div>
-  <button id="gobtn" disabled>WAIT</button>
+  <button id="gobtn" disabled>Bekleyin...</button>
   <div id="rail"><div id="fill"></div></div>
   <div id="gostat"></div>
   <pre id="diag"></pre>
   <div id="buildmsg"></div>
-  <button id="updbtn" type="button">UPDATE / CLEAR CACHE</button>
+  <button id="updbtn" type="button">Güncelle / Önbelleği temizle</button>
+  <div id="warning-note">GoldHEN zaten aktifken tekrar aktif etmeye çalışmak çökmeye neden olur. Öncelikle cihazda GoldHEN'in aktif olup olmadığından emin olun.</div>
 </main>
 
 <script>
@@ -127,24 +131,24 @@
       if(j&&j.page_alive&&!armed&&!pressed){
         armed=true;clearInterval(arm);
         if(window.__cleanBar)window.__cleanBar();   /* settings are read; tidy up */
-        b.disabled=false;b.textContent="JB";s.textContent="";
+        b.disabled=false;b.textContent="GoldHEN";s.textContent="";
         try{b.focus();}catch(e){}
       }
     });
     if(waited>240000&&!armed){
       clearInterval(arm);b.className="bad";s.className="bad";
-      s.textContent="primitive did not come up - cold boot and reload";
+      s.textContent="Çalıştırma ortamı başlatılamadı. Konsolu tamamen kapatıp yeniden açın ve sayfayı yenileyin.";
     }
   },1000);
 
   b.onclick=function(){
     if(b.disabled||pressed)return;
-    pressed=true;b.disabled=true;if(psel)psel.disabled=true;b.textContent="RUN";
+    pressed=true;b.disabled=true;if(psel)psel.disabled=true;b.textContent="Çalışıyor";
     s.className="";s.textContent="";hideDiag();
     get("/jb",function(st,j){
       if(!j||!j.ok){
         b.className="bad";s.className="bad";
-        s.textContent=(j&&j.why)||("http "+st);
+        s.textContent=(j&&j.why)||("Bağlantı hatası: "+st);
         return;
       }
       var poll=setInterval(function(){
@@ -153,18 +157,18 @@
           var tot=k.total||7;
           f.style.width=Math.round((k.step||0)/tot*100)+"%";
           if(k.state==="running"){
-            b.textContent="RUN "+(k.step||0)+"/"+tot;
+            b.textContent="Çalışıyor "+(k.step||0)+"/"+tot;
             s.textContent=k.phase||"";
           }else if(k.state==="done"){
             clearInterval(poll);
             f.className="done";f.style.width="100%";
-            b.className="done";b.textContent="DONE";
+            b.className="done";b.textContent="Başarılı";
             s.className="ok";s.textContent="";
             hideDiag();
           }else if(k.state==="failed"){
             clearInterval(poll);
-            f.className="bad";b.className="bad";b.textContent="STOP";
-            s.className="bad";s.textContent=k.err||"stopped";
+            f.className="bad";b.className="bad";b.textContent="İşlem başarısız";
+            s.className="bad";s.textContent="Cihazı yeniden başlatıp tekrar deneyin!";
             /* On failure show the console's own last answer and the log
                tail on the console's screen - no devtools on a PS4. */
             var last=(k.steps&&k.steps.length)?k.steps[k.steps.length-1]:null;
@@ -188,15 +192,15 @@
    copy the console is running.
    The manifest keeps the fixed URL cache.appcache: the console checks it on
    every visit, sees the new sha256 lines, re-downloads the listed files and
-   fires updateready -> swapCache + reload (below). UPDATE / CLEAR CACHE is
+   fires updateready -> swapCache + reload (below). Güncelle / Önbelleği temizle is
    the manual override: it drops local caches and navigates with ?fresh=, a
    URL AppCache has no entry for, so the browser fetches a new page straight
    from the network. */
 (function(){
-  var BUILD = "fw1404-b6c281aea29a"; // @bump-build
+  var BUILD = "fw1404-c4b7639b64e6"; // @bump-build
   var el=document.getElementById("buildmsg");
   var ub=document.getElementById("updbtn");
-  var base="build "+BUILD;
+  var base="Black Konsol v1.0";
   function show(extra){ if(el)el.textContent=extra?base+"  |  "+extra:base; }
   show("");
   window.__BUILD=BUILD;
@@ -204,16 +208,16 @@
     var b=document.getElementById("gobtn");
     if(!b)return false;
     var t=b.textContent;
-    return b.disabled&&t!=="WAIT"&&t!=="JB";
+    return b.disabled&&t!=="Bekleyin..."&&t!=="GoldHEN";
   }
   function freshNav(msg){
-    show(msg||"reloading fresh...");
+    show(msg||"Sayfa yeniden yükleniyor...");
     setTimeout(function(){
       location.replace(location.pathname+"?fresh="+(+new Date()));
     },350);
   }
   function hardUpdate(){
-    show("clearing local cache...");
+    show("Önbellek temizleniyor...");
     try{ if(window.applicationCache){ try{ window.applicationCache.update(); }catch(e){} } }catch(e){}
     try{
       if(window.caches&&caches.keys){
@@ -231,7 +235,7 @@
         })["catch"](function(){});
       }
     }catch(e){}
-    freshNav("clearing local cache...");
+    freshNav("Önbellek temizleniyor...");
   }
   if(ub)ub.onclick=function(){ hardUpdate(); };
 
@@ -240,21 +244,21 @@
     function pct(e){
       return (e&&e.lengthComputable&&e.total)?(" "+Math.round(e.loaded/e.total*100)+"%"):"";
     }
-    ac.addEventListener("checking",function(){ show("checking cache..."); });
-    ac.addEventListener("downloading",function(){ show("downloading update..."); });
-    ac.addEventListener("progress",function(e){ show("caching update"+pct(e)); });
-    ac.addEventListener("noupdate",function(){ show("cache up to date"); });
-    ac.addEventListener("cached",function(){ show("cached"); });
+    ac.addEventListener("checking",function(){ show("Önbellek kontrol ediliyor..."); });
+    ac.addEventListener("downloading",function(){ show("Güncelleme indiriliyor..."); });
+    ac.addEventListener("progress",function(e){ show("Güncelleme önbelleğe alınıyor"+pct(e)); });
+    ac.addEventListener("noupdate",function(){ show("Önbellek güncel"); });
+    ac.addEventListener("Önbelleğe alındı",function(){ show("Önbelleğe alındı"); });
     ac.addEventListener("updateready",function(){
       try{ ac.swapCache(); }catch(e){}
       if(!runInProgress()){
-        show("update cached - reloading...");
+        show("update Önbelleğe alındı - reloading...");
         setTimeout(function(){ location.reload(); },900);
       }else{
-        show("update cached - reload after this run");
+        show("update Önbelleğe alındı - reload after this run");
       }
     });
-    ac.addEventListener("obsolete",function(){ show("cache obsolete"); });
+    ac.addEventListener("obsolete",function(){ show("Önbellek geçersiz"); });
     ac.addEventListener("error",function(){ show(""); });
     try{ ac.update(); }catch(e){}
   }
@@ -270,13 +274,13 @@
         if(x.readyState!==4||x.status!==200)return;
         var m=/# build (\S+)/.exec(x.responseText);
         if(!m)return;
-        if(m[1]===BUILD){ if(!ac)show("up to date"); return; }
-        if(runInProgress()){ show("new build "+m[1]+" ready - UPDATE after this run"); return; }
+        if(m[1]===BUILD){ if(!ac)show("Güncel"); return; }
+        if(runInProgress()){ show("Yeni sürüm "+m[1]+" hazır. İşlem bitince güncelleyin."); return; }
         var last=0;
         try{ last=+(sessionStorage.getItem("fw1404_fresh")||0); }catch(e){}
-        if(last&&(Date.now()-last)<15000){ show("new build "+m[1]+" - press UPDATE"); return; }
+        if(last&&(Date.now()-last)<15000){ show("Yeni sürüm "+m[1]+" - Güncelle butonuna basın"); return; }
         try{ sessionStorage.setItem("fw1404_fresh",""+Date.now()); }catch(e){}
-        freshNav("new build "+m[1]+" - updating...");
+        freshNav("Yeni sürüm "+m[1]+" - updating...");
       };
       x.send(null);
     }catch(e){}
@@ -288,7 +292,7 @@
 <script>
 (function(){
   var m=document.createElement("script");m.type="module";
-  m.src="./chain_afunix.js?v=fw1404-b6c281aea29a";document.body.appendChild(m);
+  m.src="./chain_afunix.js?v=fw1404-c4b7639b64e6";document.body.appendChild(m);
 })();
 </script>
 <script>
