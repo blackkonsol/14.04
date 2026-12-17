@@ -51,7 +51,7 @@
 </style>
 </head>
 <body>
-<script src="./host.js?v=fw1404-c4b7639b64e6"></script>
+<script src="./host.js?v=fw1404-a6b253f2285f"></script>
 <div id="state"></div><div id="out"></div>
 <main>
   <h1>Black Konsol PS4 14.04 Jailbreak Host</h1>
@@ -143,7 +143,7 @@
 
   b.onclick=function(){
     if(b.disabled||pressed)return;
-    pressed=true;b.disabled=true;if(psel)psel.disabled=true;b.textContent="Çalışıyor";
+    pressed=true;b.disabled=true;if(psel)psel.disabled=true;b.textContent="Deneniyor..";
     s.className="";s.textContent="";hideDiag();
     get("/jb",function(st,j){
       if(!j||!j.ok){
@@ -157,7 +157,7 @@
           var tot=k.total||7;
           f.style.width=Math.round((k.step||0)/tot*100)+"%";
           if(k.state==="running"){
-            b.textContent="Çalışıyor "+(k.step||0)+"/"+tot;
+            b.textContent="Deneniyor.. "+(k.step||0)+"/"+tot;
             s.textContent=k.phase||"";
           }else if(k.state==="done"){
             clearInterval(poll);
@@ -197,7 +197,7 @@
    URL AppCache has no entry for, so the browser fetches a new page straight
    from the network. */
 (function(){
-  var BUILD = "fw1404-c4b7639b64e6"; // @bump-build
+  var BUILD = "fw1404-a6b253f2285f"; // @bump-build
   var el=document.getElementById("buildmsg");
   var ub=document.getElementById("updbtn");
   var base="Black Konsol v1.0";
@@ -292,7 +292,7 @@
 <script>
 (function(){
   var m=document.createElement("script");m.type="module";
-  m.src="./chain_afunix.js?v=fw1404-c4b7639b64e6";document.body.appendChild(m);
+  m.src="./chain_afunix.js?v=fw1404-a6b253f2285f";document.body.appendChild(m);
 })();
 </script>
 <script>

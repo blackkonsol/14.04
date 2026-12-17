@@ -13,7 +13,7 @@
  */
 "use strict";
 
-var VERSION = "fw1404-c4b7639b64e6"; // @bump-version
+var VERSION = "fw1404-a6b253f2285f"; // @bump-version
 var CACHE = VERSION;
 
 var ASSETS = [
